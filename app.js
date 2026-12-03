@@ -265,6 +265,7 @@ function results(){
   [fm(m.Ts,3)+' s','절삭 행정 시간 · 크랭크 '+fm(t.slowDeg,1)+'°','slow'],
   [fm(m.Tf,3)+' s','귀환 행정 시간 · 크랭크 '+fm(t.fastDeg,1)+'°','fast'],
   [`<span style="color:var(--slow)">${fm(m.vslow,0)}</span> / <span style="color:var(--fast)">${fm(m.vfast,0)}</span>`,'최고 속도 절삭 / 귀환 (mm/s)',''],
+  [fm(m.vr,2)+' 배','최고 속도비 (귀환 / 절삭)',''],
   [fm(m.stroke,1)+' mm','행정 길이',''],
   [fm(t.vB,1)+' mm/s','θ₀ = '+fm(v.th0,0)+'°에서 |v_B| ('+(k0.slow?'절삭':'귀환')+' 중)',k0.slow?'slow':'fast']
  ].map(([b,l,c])=>`<div><b class="${c}">${b}</b><small>${l}</small></div>`).join('');
