@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>급속 귀환 기구 시뮬레이터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="band top">
+ <div class="wrap">
+  <h1>급속 귀환 기구 시뮬레이터</h1>
+  <p class="src">Meriam &amp; Kraige, Engineering Mechanics: Dynamics · 복습문제 5/158</p>
+ </div>
+</header>
+
+<section id="sim" class="band">
+ <div class="wrap simgrid">
+  <div class="card stage">
+   <div class="fig stagefig" id="stagefig"><canvas id="cv" role="img" aria-label="크랭크 OA, 슬롯 막대 CB, 링크 BD, 공구 D로 이루어진 급속 귀환 기구"></canvas></div>
+   <div class="playbar">
+    <button id="play" type="button">▶ 재생</button>
+    <button id="rst" type="button" aria-label="처음으로">⟲ 처음</button>
+    <input id="scrub" type="range" min="0" max="1" step="0.0005" value="0" aria-label="시간">
+    <span class="tnum" id="tlab">t = 0.000 s</span>
+    <select id="spd" aria-label="재생 속도"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option></select>
+   </div>
+   <div class="layers" id="layers"></div>
+   <div class="figs" id="hud"></div>
+   <div class="scroll"><table class="ro" id="ro"></table></div>
+  </div>
+
+  <aside class="card panel" aria-label="변수">
+   <h2>변수</h2>
+   <div class="presets" id="presets"></div>
+   <p class="pnote err" id="pnote"></p>
+   <div class="seg">크랭크 회전 <button type="button" id="dCCW" class="on">반시계</button><button type="button" id="dCW">시계</button></div>
+   <div id="prms"></div>
+  </aside>
+ </div>
+</section>
+
+<section id="result" class="band">
+ <div class="wrap">
+  <h2>결과</h2>
+  <div class="kpis" id="kpi"></div>
+  <div class="charts">
+   <div class="card chart"><div class="hd"><b>공구 D 위치 <i class="v">x<sub>D</sub></i></b></div><div class="lg" id="lg1"></div><div class="fig" id="ch1"><canvas class="b"></canvas><canvas class="o"></canvas><div class="tip"></div></div></div>
+   <div class="card chart"><div class="hd"><b>공구 D 속도 <i class="v">v<sub>D</sub></i></b></div><div class="lg" id="lg2"></div><div class="fig" id="ch2"><canvas class="b"></canvas><canvas class="o"></canvas><div class="tip"></div></div></div>
+   <div class="card chart"><div class="hd"><b>공구 D 가속도 <i class="v">a<sub>D</sub></i></b></div><div class="lg" id="lg3"></div><div class="fig" id="ch3"><canvas class="b"></canvas><canvas class="o"></canvas><div class="tip"></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="eqs" class="band">
+ <div class="wrap cols2">
+  <div>
+   <h2>핵심 식</h2>
+   <div class="eq">
+    <div><i class="v">v<sub>A</sub></i> = <i class="v">r</i> ω<sub>OA</sub> <small>(5.2)</small></div>
+    <div>ω<sub>CB</sub> = <i class="v">r</i> ω<sub>OA</sub> (<i class="v">r</i> + <i class="v">d</i> sin θ) / ρ², &nbsp;ρ² = <i class="v">r</i>² + <i class="v">d</i>² + 2<i class="v">rd</i> sin θ</div>
+    <div><i class="v">v<sub>B</sub></i> = <i class="v">L</i> ω<sub>CB</sub> <small>(5.2)</small></div>
+    <div><b>v</b><sub>D</sub> = <b>v</b><sub>B</sub> + <b>ω</b><sub>BD</sub> × <b>r</b><sub>D/B</sub> <small>(5.4)</small></div>
+    <div><b>a</b><sub>D</sub> = <b>a</b><sub>B</sub> + (<b>a</b><sub>D/B</sub>)<sub>n</sub> + (<b>a</b><sub>D/B</sub>)<sub>t</sub> <small>(5.6)</small></div>
+   </div>
+   <div class="eq">
+    <div>행정 끝 (ω<sub>CB</sub> = 0): sin θ = −<i class="v">r</i>/<i class="v">d</i> &nbsp;<small>(OA ⊥ CA)</small></div>
+    <div>시간비 = (180° + 2β) / (180° − 2β), &nbsp;β = sin⁻¹(<i class="v">r</i>/<i class="v">d</i>)</div>
+    <div>최고 속도비 = (<i class="v">d</i> + <i class="v">r</i>) / (<i class="v">d</i> − <i class="v">r</i>), &nbsp;행정 길이 = 2<i class="v">Lr</i>/<i class="v">d</i></div>
+   </div>
+  </div>
+  <div>
+   <h2>검증</h2>
+   <div class="scroll"><table class="tbl" id="vt"></table></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap"><p>r = OA, d = OC, L = CB. 링크 BD 길이와 가이드 높이는 그림에서 읽은 가정값.</p></div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
